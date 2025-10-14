@@ -1,0 +1,217 @@
+
+  .app-container {
+    min-height: 100vh;
+    min-width: 100vw;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); 
+    /* background: linear-gradient(135deg, #6a82fb 0%, #fc5c7d 100%); */
+}
+
+/* Override Bootstrap defaults */
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
+    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
+    sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Card Enhancements */
+.card{
+  border:none;
+  border-radius:12px;
+  transition:transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.card:hover{
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15) !important;
+}
+
+/* Table Enhancements */
+.table{
+  margin-bottom: 0;
+}
+
+.table thead th{
+  font-weight: 600;
+  text-transform: uppercase;
+  font-size: 0.85rem;
+  letter-spacing: 0.5px;
+  border-bottom: 2px solid #dee2e6;
+  color: #495057;
+}
+
+.table tbody tr {
+  transition: background-color 0.2s ease;
+}
+
+.table tbody tr:hover {
+  background-color: #f8f9fa;
+}
+
+/* Button Enhancements */
+.btn{
+  border-radius: 8px;
+  font-weight: 500;
+  transition: all 0.2s ease;
+  padding: 0.5rem 1.2rem;
+}
+
+.btn:hover{
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.btn-primary {
+  background:linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  border: none;
+}
+
+.btn-primary:hover{
+  background: linear-gradient(135deg, #5568d3 0%, #63398b 100%);
+}
+
+/* Badge Styling */
+.badge {
+  padding: 0.4em 0.8em;
+  font-weight: 500;
+  border-radius: 6px;
+}
+
+/* Modal Enhancements */
+.modal-content {
+  border: none;
+  border-radius: 12px;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+}
+
+.modal-header{
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  border-top-left-radius: 12px;
+  border-top-right-radius: 12px;
+  border-bottom: none;
+}
+.modal-header .btn-close{
+  filter: brightness(0) invert(1);
+}
+.modal-footer {
+  border-top: 1px solid #e9ecef;
+  padding: 1rem 1.5rem;
+}
+.form-control,
+.form-select {
+  border-radius: 8px;
+  border: 1px solid #ced4da;
+  padding: 0.6rem 0.75rem;
+  transition: border-color 0.2s ease,box-shadow 0.2s ease;
+}
+
+.form-control:focus,
+.form-select:focus {
+  border-color: #667eea;
+  box-shadow: 0 0 0 0.2rem rgba(102,126,234,0.25);
+}
+
+.form-control.is-invalid {
+  border-color: #dc3545;
+}
+
+.form-control.is-invalid:focus{
+  box-shadow: 0 0 0 0.2rem rgba(220,53,69,0.25);
+}
+.alert{
+  border-radius:10px;
+  border:none;
+  box-shadow:0 2px 8px rgba(0, 0, 0, 0.1);
+}
+.alert-danger{
+  background-color:#f8d7da;
+  color:#721c24;
+}
+.display-4{
+  font-weight:700;
+  color:white;
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+.text-muted{
+  opacity: 0.9;
+}
+
+/* Loading Spinner Container */
+.spinner-border {
+  border-width: 0.3em;
+}
+
+/* Responsive Table */
+@media (max-width: 768px){
+  .table-responsive {
+    font-size: 0.85rem;
+  }
+  
+  .btn-group-sm > .btn{
+    padding: 0.25rem 0.5rem;
+  }
+}
+
+.btn-group-sm > .btn {
+  border-radius: 6px;
+}
+
+.btn-group > .btn:not(:last-child) {
+  margin-right: 0.25rem;
+}
+
+.form-label {
+  font-weight: 500;
+  color: #495057;
+  margin-bottom: 0.5rem;
+}
+
+/* Table Warning Row (Overdue) */
+.table-warning {
+  background-color: #fff3cd !important;
+}
+
+.table-warning:hover {
+  background-color: #ffe69c !important;
+}
+
+/* Small text in table */
+.table small {
+  font-size: 0.875rem;
+}
+
+/* Icon alignment */
+svg {
+  vertical-align: middle;
+}
+
+/* Empty state styling */
+.card-body .text-center.py-5 {
+  min-height: 200px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Custom scrollbar */
+.table-responsive::-webkit-scrollbar {
+  height: 8px;
+}
+
+.table-responsive::-webkit-scrollbar-track {
+  background: #f1f1f1;
+  border-radius: 10px;
+}
+
+.table-responsive::-webkit-scrollbar-thumb {
+  background: #888;
+  border-radius: 10px;
+}
+
+.table-responsive::-webkit-scrollbar-thumb:hover {
+  background: #555;
+}
