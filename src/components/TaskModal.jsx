@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, {useState,useEffect} from 'react';
 
 function TaskModal({ task, users, projects, onSave, onClose }) {
   const [formData, setFormData] = useState({
@@ -13,32 +13,32 @@ function TaskModal({ task, users, projects, onSave, onClose }) {
 
   const [errors, setErrors]=useState({});
 
-  useEffect(() =>{
-    if (task) {
+  useEffect(()=>{
+    if (task){
       setFormData({
-        title: task.title || '',
-        description: task.description || '',
-        dueDate: task.dueDate ? new Date(task.dueDate).toISOString().split('T')[0] : '',
-        priority: task.priority || 1,
-        isCompleted: task.isCompleted || false,
-        userId: task.userId || '',
-        projectId: task.projectId || ''
+        title: task.title||'',
+        description: task.description||'',
+        dueDate: task.dueDate?new Date(task.dueDate).toISOString().split('T')[0]:'',
+        priority: task.priority||1,
+        isCompleted: task.isCompleted||false,
+        userId: task.userId||'',
+        projectId: task.projectId||''
       });
     }
-  }, [task]);
+  },[task]);
 
-  const validateForm = ()=>{
-    const newErrors = {};
+  const validateForm=()=>{
+    const newErrors={};
     
-    if (!formData.title.trim()){
+    if(!formData.title.trim()){
       newErrors.title='Title is required';
     }
     
-    if (!formData.dueDate){
+    if(!formData.dueDate){
       newErrors.dueDate='Due date is required';
     }
     
-    if (!formData.userId){
+    if(!formData.userId){
       newErrors.userId='Please assign the task to a user';
     }
     
@@ -49,26 +49,26 @@ function TaskModal({ task, users, projects, onSave, onClose }) {
   const handleSubmit=(e)=>{
     e.preventDefault();
     
-    if (!validateForm()) {
+    if (!validateForm()){
       return;
     }
     
-    const taskData = {
+    const taskData={
       ...formData,
-      userId: parseInt(formData.userId),
-      projectId: formData.projectId ? parseInt(formData.projectId) : null,
-      priority: parseInt(formData.priority),
-      dueDate: new Date(formData.dueDate).toISOString()
+      userId:parseInt(formData.userId),
+      projectId:formData.projectId ? parseInt(formData.projectId):null,
+      priority:parseInt(formData.priority),
+      dueDate:new Date(formData.dueDate).toISOString()
     };
     
     onSave(taskData);
   };
 
-  const handleChange = (field, value) => {
-    setFormData({ ...formData, [field]: value });
+  const handleChange=(field,value)=>{
+    setFormData({...formData,[field]:value});
 
-    if (errors[field]) {
-      setErrors({ ...errors, [field]: '' });
+    if (errors[field]){
+      setErrors({ ...errors,[field]:''});
     }
   };
 
@@ -77,7 +77,7 @@ function TaskModal({ task, users, projects, onSave, onClose }) {
       <div className="modal-dialog modal-dialog-centered modal-lg">
         <div className="modal-content">
           <div className="modal-header">
-            <h5 className="modal-title">{task ? 'Edit Task' : 'Create New Task'}</h5>
+            <h5 className="modal-title">{task?'Edit Task':'Create New Task'}</h5>
             <button type="button" className="btn-close" onClick={onClose}></button>
           </div>
           
@@ -88,10 +88,10 @@ function TaskModal({ task, users, projects, onSave, onClose }) {
                 type="text"
                 className={`form-control ${errors.title ? 'is-invalid' : ''}`}
                 value={formData.title}
-                onChange={(e) => handleChange('title', e.target.value)}
+                onChange={(e)=>handleChange('title',e.target.value)}
                 placeholder="Enter task title"
               />
-              {errors.title && <div className="invalid-feedback">{errors.title}</div>}
+              {errors.title&&<div className="invalid-feedback">{errors.title}</div>}
             </div>
 
             <div className="mb-3">
@@ -112,7 +112,7 @@ function TaskModal({ task, users, projects, onSave, onClose }) {
                   type="date"
                   className={`form-control ${errors.dueDate ? 'is-invalid' : ''}`}
                   value={formData.dueDate}
-                  onChange={(e) => handleChange('dueDate', e.target.value)}
+                  onChange={(e)=>handleChange('dueDate', e.target.value)}
                 />
                 {errors.dueDate && <div className="invalid-feedback">{errors.dueDate}</div>}
               </div>
@@ -135,16 +135,16 @@ function TaskModal({ task, users, projects, onSave, onClose }) {
               <div className="col-md-6 mb-3">
                 <label className="form-label">Assign To <span className="text-danger">*</span></label>
                 <select
-                  className={`form-select ${errors.userId ? 'is-invalid' : ''}`}
+                  className={`form-select ${errors.userId?'is-invalid':''}`}
                   value={formData.userId}
-                  onChange={(e) => handleChange('userId', e.target.value)}
+                  onChange={(e) =>handleChange('userId', e.target.value)}
                 >
                   <option value="">Select User</option>
-                  {users.map(user => (
+                  {users.map(user=>(
                     <option key={user.id} value={user.id}>{user.name}</option>
                   ))}
                 </select>
-                {errors.userId && <div className="invalid-feedback">{errors.userId}</div>}
+                {errors.userId&&<divclassName="invalid-feedback">{errors.userId}</div>}
               </div>
 
               <div className="col-md-6 mb-3">
@@ -155,7 +155,7 @@ function TaskModal({ task, users, projects, onSave, onClose }) {
                   onChange={(e) => handleChange('projectId', e.target.value)}
                 >
                   <option value="">No Project</option>
-                  {projects.map(project => (
+                  {projects.map(project=>(
                     <option key={project.id} value={project.id}>{project.name}</option>
                   ))}
                 </select>
@@ -168,7 +168,7 @@ function TaskModal({ task, users, projects, onSave, onClose }) {
                 className="form-check-input"
                 id="isCompleted"
                 checked={formData.isCompleted}
-                onChange={(e) => handleChange('isCompleted', e.target.checked)}
+                onChange={(e)=>handleChange('isCompleted',e.target.checked)}
               />
               <label className="form-check-label" htmlFor="isCompleted">
                 Mark as Completed
